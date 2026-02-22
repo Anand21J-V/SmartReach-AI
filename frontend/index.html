@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentius — AI Outreach System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Banner -->
+  <div class="top-banner" id="top-banner">
+    <span>🚀 <strong>Sentius Outreach V4.7</strong> — Tier-Based AI Email Intelligence + Zoho Mail</span>
+    <button class="banner-close" onclick="this.parentElement.remove()">✕</button>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-logo">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">Sentius<span class="logo-dot">.</span></span>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn active" onclick="navigate('dashboard',this)">📊 Analytics</button>
+      <button class="nav-btn" onclick="navigate('campaign',this)">🚀 Campaign</button>
+      <button class="nav-btn" onclick="navigate('ledger',this)">📋 Ledger</button>
+      <button class="nav-btn" onclick="navigate('settings',this)">⚙️ Settings</button>
+    </nav>
+    <div class="header-right">
+      <div class="api-status" id="api-status"><span class="status-dot"></span> Checking...</div>
+      <button class="btn-primary btn-sm" onclick="navigate('campaign',document.querySelectorAll('.nav-btn')[1])">START CAMPAIGN</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="page-hero">
+    <div class="hero-content">
+      <h1>Find, Contact <span class="highlight">&amp; Close</span><br/>Your Ideal Clients</h1>
+      <p>Sentius helps you find warm leads, scale email campaigns, reach primary inboxes, engage smarter and win more with AI.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary btn-lg" onclick="navigate('campaign',document.querySelectorAll('.nav-btn')[1])">START FOR FREE</button>
+        <button class="btn-ghost btn-lg" onclick="navigate('dashboard',document.querySelectorAll('.nav-btn')[0])">SEE ANALYTICS</button>
+      </div>
+      <div class="hero-badges">
+        <span>✅ No credit card required</span>
+        <span>✅ Free leads included</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pages -->
+  <main class="main-content">
+    <div class="content-inner">
+
+      <!-- ── DASHBOARD ── -->
+      <div id="page-dashboard" class="page active">
+        <div class="dashboard-grid">
+          <div class="dashboard-left">
+            <div class="analytics-section">
+              <div class="analytics-topbar">
+                <div class="analytics-tabs">
+                  <span class="atab active">Analytics</span><span class="atab">Leads</span>
+                  <span class="atab">Sequences</span><span class="atab">Schedule</span><span class="atab">Options</span>
+                </div>
+              </div>
+              <div class="analytics-metrics">
+                <div class="metric-card"><div class="mc-icon blue">👤</div><div><div class="mc-label">CONTACTED</div><div class="mc-value" id="m-contacted">1,770</div></div></div>
+                <div class="metric-card"><div class="mc-icon green">✉️</div><div><div class="mc-label">OPENED</div><div class="mc-value" id="m-opened">338</div></div></div>
+                <div class="metric-card"><div class="mc-icon teal">💬</div><div><div class="mc-label">REPLIED</div><div class="mc-value" id="m-replied">44</div></div></div>
+                <div class="metric-card"><div class="mc-icon red">✅</div><div><div class="mc-label">POSITIVE</div><div class="mc-value" id="m-positive">13</div></div></div>
+              </div>
+              <div class="analytics-body">
+                <div class="analytics-title-bar">
+                  <span class="section-title">Analytics</span>
+                  <span class="date-pill">Last Year ▾</span>
+                </div>
+                <div class="chart-wrap">
+                  <svg id="chart-svg" width="100%" height="130" viewBox="0 0 700 130" preserveAspectRatio="none"></svg>
+                  <div class="chart-months">
+                    <span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span>
+                    <span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+                  </div>
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-dot" style="background:#3b82f6"></span>Contacted</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:#22c55e"></span>Opened</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:#eab308"></span>Positive</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:#06b6d4"></span>Replied</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Ratings -->
+            <div class="ratings-row">
+              <div class="g2-badge">
+                <div class="g2-logo">G<sup>2</sup></div>
+                <div class="g2-label">Sentius<br/>User Ratings</div>
+              </div>
+              <div class="rating-card">
+                <svg width="88" height="88" viewBox="0 0 88 88"><circle cx="44" cy="44" r="36" fill="none" stroke="#e5e7eb" stroke-width="5"/><circle cx="44" cy="44" r="36" fill="none" stroke="#3b82f6" stroke-width="5" stroke-dasharray="207 226" stroke-linecap="round" transform="rotate(-90 44 44)"/><text x="44" y="49" text-anchor="middle" fill="#3b82f6" font-size="18" font-weight="700" font-family="DM Sans,sans-serif">9.9</text></svg>
+                <div class="rating-label">Ease of Use</div><div class="rating-avg">Email Marketing Average: 8.7</div>
+              </div>
+              <div class="rating-card">
+                <svg width="88" height="88" viewBox="0 0 88 88"><circle cx="44" cy="44" r="36" fill="none" stroke="#e5e7eb" stroke-width="5"/><circle cx="44" cy="44" r="36" fill="none" stroke="#22c55e" stroke-width="5" stroke-dasharray="203 226" stroke-linecap="round" transform="rotate(-90 44 44)"/><text x="44" y="49" text-anchor="middle" fill="#22c55e" font-size="18" font-weight="700" font-family="DM Sans,sans-serif">9.7</text></svg>
+                <div class="rating-label">Quality of support</div><div class="rating-avg">Email Marketing Average: 8.5</div>
+              </div>
+              <div class="rating-card">
+                <svg width="88" height="88" viewBox="0 0 88 88"><circle cx="44" cy="44" r="36" fill="none" stroke="#e5e7eb" stroke-width="5"/><circle cx="44" cy="44" r="36" fill="none" stroke="#ef4444" stroke-width="5" stroke-dasharray="203 226" stroke-linecap="round" transform="rotate(-90 44 44)"/><text x="44" y="49" text-anchor="middle" fill="#ef4444" font-size="18" font-weight="700" font-family="DM Sans,sans-serif">9.7</text></svg>
+                <div class="rating-label">Ease of setup</div><div class="rating-avg">Email Marketing Average: 8.4</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-right">
+            <!-- Warmup -->
+            <div class="warmup-panel">
+              <div class="warmup-header"><span>📬</span><strong>Warmup Emails</strong><span style="margin-left:auto;cursor:pointer">⚙️</span></div>
+              <div class="warmup-success">🤖 99% of your warmup emails landed in inbox</div>
+              <div class="warmup-stats">
+                <div><div class="ws-label">✈️ WARMUP SENT</div><div class="ws-val">7,903</div></div>
+                <div><div class="ws-label">✉️ IN INBOX</div><div class="ws-val">6,459</div></div>
+                <div><div class="ws-label">🚫 FROM SPAM</div><div class="ws-val">86</div></div>
+                <div><div class="ws-label">📥 RECEIVED</div><div class="ws-val">4,789</div></div>
+              </div>
+            </div>
+            <!-- Email Account -->
+            <div class="email-acc-panel">
+              <div class="eap-header"><strong>Email Account</strong><span style="color:#94a3b8">🔍 📋</span></div>
+              <div class="eap-total">
+                <span style="font-size:22px">✈️</span>
+                <div><div class="ws-label">TOTAL EMAIL SENT</div><div class="ws-val">8,790</div></div>
+                <button class="btn-add-email" style="margin-left:auto">+ Add Email</button>
+              </div>
+              <div class="eap-addr">m@coldemaily.com</div>
+              <div class="eap-bar-wrap"><div class="eap-bar"><div class="eap-bar-fill" style="width:72%"></div></div></div>
+              <div class="eap-metrics"><span>✈️ 2,378</span><span>✉️ 1,804</span><span>🚫 72%</span><span>🔥</span></div>
+            </div>
+            <!-- Email to use -->
+            <div class="email-use-panel">
+              <div class="eup-header"><strong>Email to use</strong><button class="btn-add-email">+ Add email</button></div>
+              <div class="eup-list">
+                <div class="eup-item"><div class="eup-avatar" style="background:#3b82f6">J</div><div class="eup-info"><div class="eup-name">Jack Reacher</div><div class="eup-email-sm">Jack@instantly4.com</div></div><div class="eup-dot active"></div></div>
+                <div class="eup-item"><div class="eup-avatar" style="background:#8b5cf6">W</div><div class="eup-info"><div class="eup-name">Willam Smith</div><div class="eup-email-sm">will@positivereplies.com</div></div><div class="eup-dot"></div></div>
+                <div class="eup-item"><div class="eup-avatar" style="background:#22c55e">R</div><div class="eup-info"><div class="eup-name">Rayn Blur</div><div class="eup-email-sm">Blur@instantly4.com</div></div><div class="eup-dot active"></div></div>
+                <div class="eup-item"><div class="eup-avatar" style="background:#f59e0b">S</div><div class="eup-info"><div class="eup-name">Sadab Khan</div><div class="eup-email-sm">khan@instantly4.com</div></div><div class="eup-dot active"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CAMPAIGN ── -->
+      <div id="page-campaign" class="page">
+        <div class="campaign-wrapper">
+          <div class="camp-tabs">
+            <button class="camp-tab active" onclick="switchTab('launch',this)">🚀 Launch Campaign</button>
+            <button class="camp-tab" onclick="switchTab('single',this)">👤 Single Client</button>
+            <button class="camp-tab" id="monitor-tab-btn" onclick="switchTab('monitor',this)">📊 Monitor Jobs</button>
+          </div>
+
+          <!-- Launch -->
+          <div id="tab-launch" class="tab-panel active">
+            <div class="card-box">
+              <div class="section-header"><h2>Launch Campaign</h2><p>Upload your CSV and configure the outreach pipeline</p></div>
+              <div class="dropzone" id="dropzone"
+                onclick="document.getElementById('csv-input').click()"
+                ondragover="event.preventDefault();this.classList.add('drag-over')"
+                ondragleave="this.classList.remove('drag-over')"
+                ondrop="handleDrop(event)">
+                <input type="file" id="csv-input" accept=".csv" style="display:none" onchange="handleFileSelect(this)"/>
+                <div class="dz-icon" id="dz-icon">☁️</div>
+                <div class="dz-text" id="dz-text">Drop your CSV file here</div>
+                <div class="dz-sub" id="dz-sub">or click to browse</div>
+              </div>
+              <div class="config-grid">
+                <div class="config-field"><label>Client Limit</label><input type="number" id="cfg-limit" placeholder="All"/></div>
+                <div class="config-field"><label>Delay (seconds)</label><input type="number" id="cfg-delay" value="3"/></div>
+                <div class="config-field"><label>Relevancy Threshold (0-10)</label><input type="number" id="cfg-threshold" value="5" min="0" max="10"/></div>
+                <div class="config-field"><label>Hunter Min Score (0-100)</label><input type="number" id="cfg-minscore" value="70" min="0" max="100"/></div>
+              </div>
+              <div class="toggle-row">
+                <label class="toggle-label">
+                  <div class="toggle" id="tog-auto" onclick="toggleSwitch('tog-auto')"><div class="toggle-knob"></div></div>
+                  <span>Auto-send (skip human review)</span>
+                </label>
+                <label class="toggle-label">
+                  <div class="toggle" id="tog-force" onclick="toggleSwitch('tog-force')"><div class="toggle-knob"></div></div>
+                  <span>Force reprocess</span>
+                </label>
+              </div>
+              <div class="error-msg" id="launch-error" style="display:none"></div>
+              <button class="btn-primary btn-launch" id="launch-btn" onclick="launchCampaign()">✈️ Launch Outreach Pipeline</button>
+            </div>
+          </div>
+
+          <!-- Single Client -->
+          <div id="tab-single" class="tab-panel">
+            <div class="card-box">
+              <div class="section-header"><h2>Process Single Client</h2><p>Run the full AI pipeline for one target company</p></div>
+              <div class="config-grid">
+                <div class="config-field"><label>Client Company *</label><input type="text" id="sc-company" placeholder="e.g. Acme Corp"/></div>
+                <div class="config-field"><label>Company Tier</label>
+                  <select id="sc-tier"><option value="startup">🌱 Startup</option><option value="mid-size">🏢 Mid-size</option><option value="enterprise">🏦 Enterprise</option></select>
+                </div>
+                <div class="config-field"><label>Project Builder</label><input type="text" id="sc-builder" placeholder="e.g. OpenAI"/></div>
+                <div class="config-field"><label>Tool / Project Used</label><input type="text" id="sc-tool" placeholder="e.g. YouTube RAG System"/></div>
+                <div class="config-field"><label>Industry</label><input type="text" id="sc-industry" placeholder="e.g. E-Learning"/></div>
+                <div class="config-field"><label>Use Case</label><input type="text" id="sc-usecase" placeholder="e.g. Video summarization"/></div>
+              </div>
+              <div class="toggle-row">
+                <label class="toggle-label">
+                  <div class="toggle" id="tog-sc-auto" onclick="toggleSwitch('tog-sc-auto')"><div class="toggle-knob"></div></div>
+                  <span>Auto-send (skip review)</span>
+                </label>
+              </div>
+              <div class="error-msg" id="sc-error" style="display:none"></div>
+              <button class="btn-primary btn-launch" id="sc-btn" onclick="processSingleClient()">✈️ Process Client</button>
+              <div id="sc-result" style="margin-top:16px"></div>
+            </div>
+          </div>
+
+          <!-- Monitor -->
+          <div id="tab-monitor" class="tab-panel">
+            <div id="monitor-empty" class="empty-state"><div class="empty-icon">📊</div><div>No active jobs yet. Launch a campaign first.</div></div>
+            <div id="monitor-content" style="display:none">
+              <div class="card-box">
+                <div class="job-header">
+                  <div>
+                    <div class="job-id" id="job-id-label">Job: —</div>
+                    <div class="job-status" id="job-status-label" style="color:#3b82f6">—</div>
+                  </div>
+                  <button class="btn-icon" onclick="pollJob()">🔄</button>
+                </div>
+                <div class="progress-wrap">
+                  <div class="progress-bar"><div class="progress-fill" id="job-progress-bar" style="width:0%"></div></div>
+                  <span class="progress-label" id="job-progress-label">0/0</span>
+                </div>
+                <div class="job-stats-row">
+                  <div class="jstat"><div class="jstat-val" style="color:#22c55e" id="js-sent">0</div><div class="jstat-label">Sent</div></div>
+                  <div class="jstat"><div class="jstat-val" style="color:#f59e0b" id="js-skipped">0</div><div class="jstat-label">Skipped</div></div>
+                  <div class="jstat"><div class="jstat-val" style="color:#6b7280" id="js-discarded">0</div><div class="jstat-label">Discarded</div></div>
+                  <div class="jstat"><div class="jstat-val" style="color:#ef4444" id="js-failed">0</div><div class="jstat-label">Failed</div></div>
+                  <div class="jstat"><div class="jstat-val" style="color:#8b5cf6" id="js-reviewing">0</div><div class="jstat-label">Reviewing</div></div>
+                </div>
+                <div id="pending-reviews-section"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── LEDGER ── -->
+      <div id="page-ledger" class="page">
+        <div class="ledger-toolbar">
+          <div class="filter-row">
+            <select class="filter-select" id="filter-status" onchange="fetchLedger()">
+              <option value="">All Statuses</option><option value="success">✅ Sent</option>
+              <option value="skipped">⛔ Skipped</option><option value="failed">❌ Failed</option><option value="discarded">🗑️ Discarded</option>
+            </select>
+            <select class="filter-select" id="filter-tier" onchange="fetchLedger()">
+              <option value="">All Tiers</option><option value="startup">🌱 Startup</option>
+              <option value="mid-size">🏢 Mid-size</option><option value="enterprise">🏦 Enterprise</option>
+            </select>
+            <button class="btn-icon" onclick="fetchLedger()">🔄</button>
+          </div>
+          <a class="btn-export" href="http://localhost:8000/ledger/export" download>⬇️ Export CSV</a>
+        </div>
+        <div id="ledger-body"><div class="loading-state">Loading ledger…</div></div>
+      </div>
+
+      <!-- ── SETTINGS ── -->
+      <div id="page-settings" class="page">
+        <div class="settings-section">
+          <div class="section-header"><h2>System Configuration</h2><p>API status and environment info</p></div>
+          <div id="settings-body"><div class="loading-state">Connecting to API…</div></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div>
+      <div class="footer-logo"><div class="logo-icon small">⚡</div><span class="logo-text" style="color:white">Sentius</span></div>
+    </div>
+    <div class="footer-links">
+      <div><strong>Quick links</strong><a href="#">Warmup</a><a href="#">Pricing</a><a href="#">Docs</a></div>
+      <div><strong>Support</strong><a href="#">Help Desk</a><a href="#">Roadmap</a></div>
+      <div><strong>Company</strong><a href="#">Terms</a><a href="#">Privacy</a></div>
+    </div>
+  </footer>
+
+  <script src="App.js"></script>
+</body>
+</html>
